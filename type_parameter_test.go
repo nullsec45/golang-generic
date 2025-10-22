@@ -1,4 +1,4 @@
-package type_parameter
+package belajar_golang_generic
 
 import (
 	"github.com/stretchr/testify/assert"
@@ -16,6 +16,11 @@ func LengthAny[T any](param T) T {
 	return param
 }
 
+func MultipleParameter[T1 any, T2 any](param1 T1, param2 T2){
+	fmt.Println(param1)
+	fmt.Println(param2)
+}
+
 
 func TestSample(t *testing.T) {
 	assert.True(t, true)
@@ -27,4 +32,8 @@ func TestLength(t *testing.T) {
 
 	var resultNumber int=LengthAny[int](100)
 	fmt.Print(resultNumber)
+}
+
+func TestMultipleParameter(t *testing.T) {
+	MultipleParameter[string, int]("Fajar",100)
 }
